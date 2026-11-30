@@ -9,6 +9,7 @@ import textwrap
 CYAN = "\033[36m"
 BOLD = "\033[1m"
 YELLOW = "\033[33m"
+RED = "\033[31m"
 RESET = "\033[0m"
 
 TITLE = "A V N I R   L A B"
@@ -23,6 +24,18 @@ print("Applied Vascular and Neuroimaging Research (AVNIR) Lab")
 print("Laboratoire Clinique de Traitement de l'Image (LCTI)")
 print("Centre de Recherche du CHUM (CRCHUM)")
 print("Montreal, Quebec, Canada \n")
+
+DISCLAIMER_TEXT = (
+    "IIPS is intended for research use only. It has not been approved or "
+    "cleared by Health Canada or the FDA, does not carry CE marking under "
+    "the EU Medical Device Regulation, and has not been authorized by any "
+    "other regulatory authority. Its segmentation masks must not be used "
+    "for any clinical purpose."
+)
+
+print(f"{RED}{BOLD}Disclaimer:{RESET}")
+print(f"{RED}{textwrap.fill(DISCLAIMER_TEXT, width=71)}{RESET}")
+print()
 
 FUNDING_TEXT = (
     "The development of this tool was supported by the Foundation of the "
