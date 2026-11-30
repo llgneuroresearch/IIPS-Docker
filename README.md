@@ -13,7 +13,7 @@ The Dockerfile sets up an environment for running NNUNETV2 with PyTorch and CUDA
 
 > [!NOTE]  
 > Before using the following command lines. Docker and nvidia-container-toolkit must be installed. (`sudo apt install -y docker.io nvidia-container-toolkit` or `sudo apt install -y docker.io nvidia-docker2`)
-> **A CUDA-enabled NVIDIA GPU is strongly recommended**. Also see the [nnU-Net hardware requirements](https://github.com/MIC-DKFZ/nnUNet/blob/master/documentation/installation_instructions.md?utm_source=chatgpt.com#hardware-requirements-for-inference). CPU inference is not tested and may not work properly.
+> **A CUDA-enabled NVIDIA GPU is strongly recommended**. Also see the [nnU-Net hardware requirements](https://github.com/MIC-DKFZ/nnUNet/blob/master/documentation/installation_instructions.md?utm_source=chatgpt.com#hardware-requirements-for-inference). CPU inference uses OpenVINO (see below).
 > If using on a Mac with Apple silicon (arm64), the code must be adapted to be used with Rosetta emulation. Make sure that "Use Rosetta for x86/amd64 emulation on Apple Silicon" is enabled in Docker Desktop settings (Settings → General). 
 > ```
 > docker pull --platform linux/amd64 avnirlab/iips
@@ -78,10 +78,12 @@ To run the inference on CPU, run the following command:
 docker run -ti -v PATH_TO_INPUT:/input -v PATH_TO_OUTPUT:/output -u 0:$(id -g) --rm --shm-size 2g avnirlab/iips:latest -device cpu
 ```
 
-If you run the inference on CPU, we highly recommend to use `--disable_tta` option to speed up the inference time:
+On CPU, inference uses [OpenVINO](https://docs.openvino.ai/) instead of PyTorch: the 5 folds of the `3d_fullres` model are converted to OpenVINO IR (FP16-compressed weights) at build time and ensembled per patch. Test-time augmentation (mirroring) is disabled in this mode. The sliding-window step size can still be changed with `-step_size` (default `0.5`). Other nnU-Net options are ignored in OpenVINO mode.
+
+To run the original nnU-Net PyTorch inference on CPU instead, add `--pytorch` (we highly recommend adding `--disable_tta` to speed up inference):
 
 ```
-docker run -ti -v PATH_TO_INPUT:/input -v PATH_TO_OUTPUT:/output -u 0:$(id -g) --rm --shm-size 2g avnirlab/iips:latest -device cpu --disable_tta
+docker run -ti -v PATH_TO_INPUT:/input -v PATH_TO_OUTPUT:/output -u 0:$(id -g) --rm --shm-size 2g avnirlab/iips:latest -device cpu --pytorch --disable_tta
 ```
 
 PATH_TO_INPUT and PATH_TO_OUTPUT must be absolute paths. See this [issue](https://github.com/llgneuroresearch/IIPS-Docker/issues/2#issuecomment-5499476356) regarding CPU inference.
