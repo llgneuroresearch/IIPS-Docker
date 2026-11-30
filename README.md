@@ -101,3 +101,7 @@ The development of this tool was supported by the Foundation of the Radiological
 Laurent Létourneau-Guillon is supported by a Clinical Research Scholarship–Junior 1 Salary Award (doi.org/10.69777/311203) from the Fonds de Recherche du Québec en Santé and Fondation de l'Association des Radiologistes du Québec.
 
 The development of the model was enabled in part by support provided by Calcul Québec (calculquebec.ca) and the Digital Research Alliance of Canada (alliancecan.ca).
+
+## Disclosure
+
+IIPS is intended for research use only. It has not been approved or cleared by Health Canada or the FDA, does not carry CE marking under the EU Medical Device Regulation, and has not been authorized by any other regulatory authority. Its segmentation masks must not be used for any clinical purpose.
